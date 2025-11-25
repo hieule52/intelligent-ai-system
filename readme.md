@@ -21,15 +21,15 @@ project/
 
 🗄 Import Database (nếu có)
 
-Nếu project có file SQL, hãy import vào phpMyAdmin / MySQL / XAMPP trước khi chạy web.
+Nếu project có file .sql, hãy import vào phpMyAdmin / MySQL / XAMPP trước khi chạy web.
 
 🚀 Cách chạy project
-1️⃣ Bước 1: Mở terminal và di chuyển vào thư mục public/
+1️⃣ Bước 1: Di chuyển vào thư mục public/
 cd public
 
-2️⃣ Bước 2: Khởi chạy PHP server
+2️⃣ Bước 2: Chạy PHP server
 php -S localhost:8000
 
-3️⃣ Bước 3: Mở trình duyệt truy cập
+3️⃣ Bước 3: Truy cập website
 
-👉 http://localhost:8000
+👉 http://localhost:8000s
