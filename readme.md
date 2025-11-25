@@ -39,6 +39,7 @@ cd public
 
 ```bash
 php -S localhost:8000
+ php -S localhost:8000 -t public ( nếu không di chuyển vào public nha ae)
 ```
 
 ### 3️⃣ Bước 3: Truy cập website
