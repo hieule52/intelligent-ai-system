@@ -1,35 +1,46 @@
-📦 team-php-intelligent-ai-system-v1
-📁 Cấu trúc thư mục
+# 📦 team-php-intelligent-ai-system-v1
+
+## 📁 Cấu trúc thư mục
+
+```
 project/
 │
 ├── public/
-│ └── index.php # File vào chính (entry point)
+│   └── index.php          # File vào chính (entry point)
 │
 ├── core/
-│ ├── Router.php # Bộ định tuyến xử lý URL
-│ └── Database.php # Kết nối database (nếu dùng)
+│   ├── Router.php         # Bộ định tuyến xử lý URL
+│   └── Database.php       # Kết nối database (nếu dùng)
 │
 ├── app/
-│ ├── Controllers/
-│ │ └── HomeController.php
-│ └── Views/
-│ ├── home.php # Giao diện trang chủ
-│ └── about.php # Giao diện trang giới thiệu
+│   ├── Controllers/
+│   │   └── HomeController.php
+│   └── Views/
+│       ├── home.php       # Giao diện trang chủ
+│       └── about.php      # Giao diện trang giới thiệu
 │
 └── routes/
-└── web.php # Định nghĩa tất cả các route của hệ thống
+    └── web.php           # Định nghĩa tất cả các route của hệ thống
+```
 
-🗄 Import Database (nếu có)
+## 🗄 Import Database (nếu có)
 
 Nếu project có file .sql, hãy import vào phpMyAdmin / MySQL / XAMPP trước khi chạy web.
 
-🚀 Cách chạy project
-1️⃣ Bước 1: Di chuyển vào thư mục public/
+## 🚀 Cách chạy project
+
+### 1️⃣ Bước 1: Di chuyển vào thư mục public/
+
+```bash
 cd public
+```
 
-2️⃣ Bước 2: Chạy PHP server
+### 2️⃣ Bước 2: Chạy PHP server
+
+```bash
 php -S localhost:8000
+```
 
-3️⃣ Bước 3: Truy cập website
+### 3️⃣ Bước 3: Truy cập website
 
-👉 http://localhost:8000s
+👉 http://localhost:8000
