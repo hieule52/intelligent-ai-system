@@ -1,15 +1,21 @@
 <?php
-// Autoload composer nếu có
+
+// Autoload nếu dùng composer
 if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
     require_once __DIR__ . '/../vendor/autoload.php';
 }
 
-// Load core
+// Load Database trước
+require_once __DIR__ . '/../core/Database.php';
+
+// Load Router
 require_once __DIR__ . '/../core/Router.php';
 
-// Load routes
+// Tạo router
+$router = new Router();
+
+// Load routes (CHÚ Ý: phải gọi sau khi tạo router)
 require_once __DIR__ . '/../routes/web.php';
 
-// Khởi động router
-$router = new Router();
+// Run
 $router->run();
