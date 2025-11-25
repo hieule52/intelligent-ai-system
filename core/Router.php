@@ -1,24 +1,28 @@
 <?php
 
-class Router {
+class Router
+{
     private $routes = [
         'GET' => [],
         'POST' => []
     ];
 
-    public function get($uri, $action) {
+    public function get($uri, $action)
+    {
         $this->routes['GET'][$uri] = $action;
     }
 
-    public function post($uri, $action) {
+    public function post($uri, $action)
+    {
         $this->routes['POST'][$uri] = $action;
     }
 
-    public function run() {
+    public function run()
+    {
         $method = $_SERVER['REQUEST_METHOD'];
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-        // Xóa /public nếu có
+        // Nếu web chạy trong /public
         $uri = str_replace('/public', '', $uri);
 
         if (!isset($this->routes[$method][$uri])) {
