@@ -55,7 +55,7 @@
         <div class="row">
             <div class="col-12 text-center">
                 <p class="text-muted mb-0">
-                    &copy; 2025 AI Study Hub. All rights reserved. Made with ❤️ for Vietnamese students.
+                    &copy; 2025 AI Study Hub. All rights reserved. Made by 4 guys sitting at the front table.
                 </p>
             </div>
         </div>

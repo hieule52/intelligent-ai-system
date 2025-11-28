@@ -8,3 +8,9 @@ $router->get('/assistantai', 'AssistantAIController@index');
 $router->get('/ai/chat', 'AssistantAIController@chat');
 $router->get('/ai/text-to-speech', 'AssistantAIController@textToSpeech');
 $router->get('/ai/image-generator', 'AssistantAIController@imageGenerator');
+// Routes mới cho User
+$router->get('/register', 'UserController@showRegister');
+$router->post('/register', 'UserController@register');
+$router->get('/login', 'UserController@showLogin');
+$router->post('/login', 'UserController@login');
+$router->get('/logout', 'UserController@logout');  // Tùy chọn

@@ -17,6 +17,7 @@
     <?php include __DIR__ . '/layouts/navbar.php'; ?>
 
     <!-- Hero Section -->
+
     <section class="hero">
         <div class="container">
             <div class="row justify-content-center">
@@ -141,7 +142,7 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- CTA Section (cập nhật: dynamic theo session) -->
     <section class="py-5" style="background: white;">
         <div class="container">
             <div class="row">
@@ -151,8 +152,15 @@
                         Tham gia cộng đồng học tập thông minh ngay hôm nay và trải nghiệm sức mạnh của AI trong giáo dục!
                     </p>
                     <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <a href="/register" class="cta-button">📝 Đăng ký miễn phí</a>
-                        <a href="/demo" class="cta-button secondary">🔍 Xem demo</a>
+                        <?php if (isset($_SESSION['username'])): ?>
+                            <!-- Đã login: Ẩn đăng ký, thay bằng AI -->
+                            <a href="/assistantai" class="cta-button">🤖 Bắt đầu với AI! 🚀</a>
+                            <a href="/demo" class="cta-button secondary">🔍 Xem demo</a>
+                        <?php else: ?>
+                            <!-- Chưa login: Giữ nguyên đăng ký + demo -->
+                            <a href="/register" class="cta-button">📝 Đăng ký miễn phí</a>
+                            <a href="/demo" class="cta-button secondary">🔍 Xem demo</a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
