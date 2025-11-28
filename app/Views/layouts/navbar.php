@@ -27,9 +27,26 @@
                     <a class="nav-link" href="/about">ℹ️ Giới thiệu</a>
                 </li>
             </ul>
-            <div class="d-flex">
-                <a href="/login" class="login-btn me-2">Đăng nhập</a>
-                <a href="/register" class="btn btn-outline-primary">Đăng ký</a>
+            <div class="d-flex align-items-center">
+                <?php if (isset($_SESSION['username'])): ?>
+                    <!-- Đã login: Hiển thị username + logout -->
+                    <div class="dropdown me-2">
+                        <a class="nav-link dropdown-toggle login-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            👋 Chào <?php echo htmlspecialchars($_SESSION['username']); ?>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/profile">👤 Hồ sơ</a></li> <!-- Tùy chọn, nếu có route profile -->
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="/logout">🚪 Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                <?php else: ?>
+                    <!-- Chưa login: Đăng nhập + Đăng ký -->
+                    <a href="/login" class="login-btn me-2">🔐 Đăng nhập</a>
+                    <a href="/register" class="btn btn-outline-primary">📝 Đăng ký</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
