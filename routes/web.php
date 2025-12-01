@@ -14,3 +14,6 @@ $router->post('/register', 'UserController@register');
 $router->get('/login', 'UserController@showLogin');
 $router->post('/login', 'UserController@login');
 $router->get('/logout', 'UserController@logout');  // Tùy chọn
+// Profile routes (POST update đã có)
+$router->get('/profile', 'ProfileController@index');
+$router->post('/profile', 'ProfileController@update');  // Giờ handle file

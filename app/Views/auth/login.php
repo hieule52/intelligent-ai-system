@@ -53,11 +53,11 @@
                             <div class="mb-3">
                                 <label for="email" class="form-label fw-bold">Email</label>
                                 <input type="email" class="form-control" id="email" name="email"
-                                    value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" required>
+                                    value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
                             </div>
                             <div class="mb-3">
                                 <label for="password" class="form-label fw-bold">Mật khẩu</label>
-                                <input type="password" class="form-control" id="password" name="password" required>
+                                <input type="password" class="form-control" id="password" name="password">
                             </div>
                             <button type="submit" class="cta-button w-100 mb-3">💬 Đăng nhập</button>
                         </form>
