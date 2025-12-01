@@ -17,3 +17,6 @@ $router->get('/logout', 'UserController@logout');  // Tùy chọn
 // Profile routes (POST update đã có)
 $router->get('/profile', 'ProfileController@index');
 $router->post('/profile', 'ProfileController@update');  // Giờ handle file
+//AI chat route
+$router->get('/ai-chat', 'AiChatController@index');
+$router->post('/ai-chat', 'AiChatController@index');
