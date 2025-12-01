@@ -44,8 +44,8 @@
                 <h5>📞 Liên hệ</h5>
                 <ul class="list-unstyled">
                     <li class="text-muted">📧 support@aistudyhub.com</li>
-                    <li class="text-muted">📞 +84 123 456 789</li>
-                    <li class="text-muted">🏢 Hà Nội, Việt Nam</li>
+                    <li class="text-muted">📞 +84 825 315 414</li>
+                    <li class="text-muted">🏢 Thành phố Huế, Việt Nam</li>
                     <li class="text-muted">⏰ 24/7 Support</li>
                 </ul>
             </div>
