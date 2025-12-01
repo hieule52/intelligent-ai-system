@@ -1,4 +1,10 @@
 <?php
+
+//lấy env
+use App\Core\Env;
+
+require_once __DIR__ . '/../core/Env.php';
+Env::load(__DIR__ . '/../.env');
 session_start();
 // Autoload nếu dùng composer
 if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
@@ -10,7 +16,7 @@ require_once __DIR__ . '/../core/Database.php';
 
 // Load Router
 require_once __DIR__ . '/../core/Router.php';
-
+    
 // Tạo router
 $router = new Router();
 
