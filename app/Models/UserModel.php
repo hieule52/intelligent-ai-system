@@ -56,4 +56,55 @@ class UserModel
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+    // Lấy full info user (thêm count bạn bè từ friendships)
+    public function getFullUser($user_id)
+    {
+        $stmt = $this->db->prepare("
+            SELECT u.id, u.username, u.email, u.avatar, u.created_at,
+                   COUNT(f.friend_id) as friend_count
+            FROM users u
+            LEFT JOIN friendships f ON u.id = f.user_id AND f.status = 'accepted'
+            WHERE u.id = ?
+            GROUP BY u.id
+        ");
+        $stmt->execute([$user_id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Update profile (username, email, avatar)
+    public function updateProfile($user_id, $username, $email, $avatar = null)
+    {
+        // Kiểm tra username/email mới (nếu thay đổi, tránh duplicate)
+        $current_user = $this->getById($user_id);  // Method cũ
+        if ($username !== $current_user['username']) {
+            $stmt = $this->db->prepare("SELECT id FROM users WHERE username = ? AND id != ?");
+            $stmt->execute([$username, $user_id]);
+            if ($stmt->rowCount() > 0) {
+                return ['success' => false, 'message' => 'Username đã tồn tại!'];
+            }
+        }
+        if ($email !== $current_user['email']) {
+            $stmt = $this->db->prepare("SELECT id FROM users WHERE email = ? AND id != ?");
+            $stmt->execute([$email, $user_id]);
+            if ($stmt->rowCount() > 0) {
+                return ['success' => false, 'message' => 'Email đã tồn tại!'];
+            }
+        }
+
+        // Update
+        $sql = "UPDATE users SET username = ?, email = ? WHERE id = ?";
+        $params = [$username, $email, $user_id];
+        if ($avatar) {
+            $sql = "UPDATE users SET username = ?, email = ?, avatar = ? WHERE id = ?";
+            $params = [$username, $email, $avatar, $user_id];
+        }
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($params);
+
+        if ($result) {
+            return ['success' => true, 'message' => 'Cập nhật thành công!'];
+        } else {
+            return ['success' => false, 'message' => 'Lỗi cập nhật!'];
+        }
+    }
 }
