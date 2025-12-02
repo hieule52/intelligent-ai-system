@@ -1,42 +1,92 @@
 <?php
 
-require_once __DIR__ . '/../Models/FriendshipModel.php';
+namespace App\Controllers;
 
-class FriendshipController
+use App\Core\Controller;
+use App\Models\User;
+use App\Models\Friendship;
+use App\Models\FriendshipModel;
+use App\Models\UserModel;
+
+class FriendshipController extends Controller
 {
-    private $friendModel;
-
-    public function __construct()
+    // Trang kết nối bạn bè
+    public function connect()
     {
-        $this->friendModel = new FriendshipModel();
+        $currentUser = $_SESSION['user_id'];
+
+        $friendModel = new FriendshipModel();
+        $userModel = new UserModel();
+
+        $friends = $friendModel->getFriends($currentUser);
+        $suggestions = $friendModel->getSuggestions($currentUser);
+        $requests = $friendModel->getPendingRequests($currentUser);
+        
+
+        return $this->view("friends/connect", [
+            "friends" => $friends,
+            "suggestions" => $suggestions,
+            "requests" => $requests
+        ]);
     }
 
-    public function index()
+    // Gửi lời mời
+    public function send()
     {
-        $user_id = $_SESSION['user_id'];
+        $currentUser = $_SESSION['user_id'];
+        $friendId = $_POST['friend_id'] ?? null;
 
-        $friends = $this->friendModel->getFriends($user_id);
-        $requests = $this->friendModel->getRequests($user_id);
-        $suggestions = $this->friendModel->getSuggestions($user_id);
+        if ($friendId) {
+            $model = new FriendshipModel();
+            $model->sendRequest($currentUser, $friendId);
+        }
 
-        require_once __DIR__ . '/../Views/friends/connect.php';
-    }
-
-    public function send($friend_id)
-    {
-        $this->friendModel->sendRequest($_SESSION['user_id'], $friend_id);
         header("Location: /friends");
+        exit;
     }
 
-    public function accept($friend_id)
+    // Chấp nhận lời mời
+    public function accept()
     {
-        $this->friendModel->accept($_SESSION['user_id'], $friend_id);
+        $currentUser = $_SESSION['user_id'];
+        $friendId = $_POST['friend_id'] ?? null;
+
+        if ($friendId) {
+            $model = new FriendshipModel();
+            $model->acceptRequest($friendId, $currentUser);
+        }
+
         header("Location: /friends");
+        exit;
     }
 
-    public function decline($friend_id)
+    // Từ chối
+    public function decline()
     {
-        $this->friendModel->decline($_SESSION['user_id'], $friend_id);
+        $currentUser = $_SESSION['user_id'];
+        $friendId = $_POST['friend_id'] ?? null;
+
+        if ($friendId) {
+            $model = new FriendshipModel();
+            $model->deleteRequest($friendId, $currentUser);
+        }
+
         header("Location: /friends");
+        exit;
+    }
+
+    // Hủy bạn bè
+    public function remove()
+    {
+        $currentUser = $_SESSION['user_id'];
+        $friendId = $_POST['friend_id'] ?? null;
+
+        if ($friendId) {
+            $model = new FriendshipModel();
+            $model->removeFriend($currentUser, $friendId);
+        }
+
+        header("Location: /friends");
+        exit;
     }
 }

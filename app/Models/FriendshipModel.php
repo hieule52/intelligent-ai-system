@@ -1,91 +1,91 @@
 <?php
 
-require_once __DIR__ . '/../../core/Database.php';
+namespace App\Models;
 
-class FriendshipModel
+use App\Core\Model;
+
+class FriendshipModel extends Model
 {
-    private $db;
+    protected $table = 'friendships';
 
-    public function __construct()
+    // Lấy danh sách bạn bè
+    public function getFriends($userId)
     {
-        $this->db = Database::connect();
-    }
-
-    public function getFriends($user_id)
-    {
-        $sql = "
-            SELECT u.id, u.username, u.avatar
-            FROM friendships f
-            JOIN users u ON 
-                (u.id = f.friend_id)
-            WHERE f.user_id = ? AND f.status = 'accepted'
-        ";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([$user_id]);
-        return $stmt->fetchAll();
-    }
-
-    public function getRequests($user_id)
-    {
-        $sql = "
-            SELECT u.id, u.username, u.avatar
-            FROM friendships f
-            JOIN users u ON u.id = f.user_id
-            WHERE f.friend_id = ? AND f.status = 'pending'
-        ";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([$user_id]);
-        return $stmt->fetchAll();
-    }
-
-    public function getSuggestions($user_id)
-    {
-        $sql = "
-            SELECT id, username, avatar
-            FROM users
-            WHERE id != ?
-              AND id NOT IN (
-                SELECT friend_id FROM friendships WHERE user_id = ?
+        $sql = "SELECT users.* FROM friendships
+                JOIN users ON users.id = friendships.friend_id
+                WHERE friendships.user_id = ? AND friendships.status = 'accepted'
+                
                 UNION
-                SELECT user_id FROM friendships WHERE friend_id = ?
-              )
-            LIMIT 10
-        ";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([$user_id, $user_id, $user_id]);
-        return $stmt->fetchAll();
+
+                SELECT users.* FROM friendships
+                JOIN users ON users.id = friendships.user_id
+                WHERE friendships.friend_id = ? AND friendships.status = 'accepted'";
+
+        return $this->query($sql, [$userId, $userId])->fetchAll();
     }
 
-    public function sendRequest($user_id, $friend_id)
+    // Gợi ý kết bạn
+    public function getSuggestions($userId)
     {
-        $stmt = $this->db->prepare("INSERT INTO friendships (user_id, friend_id, status, created_at) VALUES (?, ?, 'pending', NOW())");
-        return $stmt->execute([$user_id, $friend_id]);
+        $sql = "SELECT * FROM users 
+                WHERE id != ?
+                AND id NOT IN (
+                    SELECT friend_id FROM friendships WHERE user_id = ?
+                )
+                AND id NOT IN (
+                    SELECT user_id FROM friendships WHERE friend_id = ?
+                )";
+
+        return $this->query($sql, [$userId, $userId, $userId])->fetchAll();
     }
 
-    public function accept($user_id, $friend_id)
+    // Các yêu cầu kết bạn gửi đến mình
+    public function getPendingRequests($userId)
     {
-        // Update pending → accepted
-        $stmt = $this->db->prepare("
-            UPDATE friendships 
-            SET status='accepted'
-            WHERE user_id = ? AND friend_id = ?
-        ");
-        $stmt->execute([$friend_id, $user_id]);
+        $sql = "SELECT users.*, friendships.user_id AS from_id
+                FROM friendships
+                JOIN users ON users.id = friendships.user_id
+                WHERE friendships.friend_id = ?
+                AND friendships.status = 'pending'";
 
-        // Thêm chiều ngược lại
-        $stmt = $this->db->prepare("
-            INSERT INTO friendships (user_id, friend_id, status, created_at)
-            VALUES (?, ?, 'accepted', NOW())
-        ");
-        return $stmt->execute([$user_id, $friend_id]);
+        return $this->query($sql, [$userId])->fetchAll();
     }
 
-    public function decline($user_id, $friend_id)
+    // Gửi lời mời
+    public function sendRequest($userId, $friendId)
     {
-        $stmt = $this->db->prepare("
-            DELETE FROM friendships
-            WHERE user_id = ? AND friend_id = ? AND status='pending'
-        ");
-        return $stmt->execute([$friend_id, $user_id]);
+        $sql = "INSERT INTO friendships (user_id, friend_id, status)
+                VALUES (?, ?, 'pending')";
+
+        return $this->query($sql, [$userId, $friendId]);
+    }
+
+    // Chấp nhận lời mời
+    public function acceptRequest($from, $to)
+    {
+        $sql = "UPDATE friendships 
+                SET status = 'accepted'
+                WHERE user_id = ? AND friend_id = ?";
+
+        return $this->query($sql, [$from, $to]);
+    }
+
+    // Xóa lời mời (từ chối)
+    public function deleteRequest($from, $to)
+    {
+        $sql = "DELETE FROM friendships 
+                WHERE user_id = ? AND friend_id = ?";
+
+        return $this->query($sql, [$from, $to]);
+    }
+
+    // Hủy kết bạn
+    public function removeFriend($userId, $friendId)
+    {
+        $sql = "DELETE FROM friendships 
+                WHERE (user_id = ? AND friend_id = ?)
+                   OR (user_id = ? AND friend_id = ?)";
+
+        return $this->query($sql, [$userId, $friendId, $friendId, $userId]);
     }
 }

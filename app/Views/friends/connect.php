@@ -78,9 +78,14 @@
                                         <i class="fas fa-ellipsis-v"></i>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item text-danger" href="#">
-                                                <i class="fas fa-user-slash"></i> Hủy kết bạn
-                                            </a></li>
+                                        <li>
+                                            <form action="/friend/remove" method="POST" class="d-inline">
+                                                <input type="hidden" name="friend_id" value="<?= $f['id'] ?>">
+                                                <button type="submit" class="dropdown-item text-danger">
+                                                    <i class="fas fa-user-slash"></i> Hủy kết bạn
+                                                </button>
+                                            </form>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
@@ -111,11 +116,13 @@
                                 <p class="user-status text-muted">Học sinh mới</p>
                             </div>
                             <div class="user-actions">
-                                <form method="POST" action="/friend/send/<?= $s['id'] ?>">
+                                <form method="POST" action="/friend/send">
+                                    <input type="hidden" name="friend_id" value="<?= $s['id'] ?>">
                                     <button class="action-btn add-friend-btn">
                                         <i class="fas fa-user-plus"></i>
                                     </button>
                                 </form>
+
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -145,10 +152,12 @@
                                 <p class="user-status text-muted">Đã gửi lời mời kết bạn</p>
                             </div>
                             <div class="user-actions pending-actions">
-                                <form action="/friend/accept/<?= $r['id'] ?>" method="POST">
+                                <form action="/friend/accept" method="POST">
+                                    <input type="hidden" name="friend_id" value="<?= $r['id'] ?>">
                                     <button class="action-btn accept-btn"><i class="fas fa-check"></i></button>
                                 </form>
-                                <form action="/friend/decline/<?= $r['id'] ?>" method="POST">
+                                <form action="/friend/decline" method="POST">
+                                    <input type="hidden" name="friend_id" value="<?= $r['id'] ?>">
                                     <button class="action-btn decline-btn"><i class="fas fa-times"></i></button>
                                 </form>
                             </div>

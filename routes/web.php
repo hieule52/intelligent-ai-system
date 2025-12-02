@@ -21,8 +21,16 @@ $router->post('/profile', 'ProfileController@update');  // Giờ handle file
 $router->get('/ai-chat', 'AiChatController@index');
 $router->post('/ai-chat', 'AiChatController@index');
 // Friendship routes
-$router->get('/friends', 'FriendshipController@index');
+$router->get('/friends', 'FriendshipController@connect');
 
-$router->get('/friend/send/{id}', 'FriendshipController@send');
-$router->get('/friend/accept/{id}', 'FriendshipController@accept');
-$router->get('/friend/decline/{id}', 'FriendshipController@decline');
+// Gửi lời mời
+$router->post('/friend/send', 'FriendshipController@send');
+
+// Chấp nhận lời mời
+$router->post('/friend/accept', 'FriendshipController@accept');
+
+// Từ chối
+$router->post('/friend/decline', 'FriendshipController@decline');
+
+// Hủy bạn bè
+$router->post('/friend/remove', 'FriendshipController@remove');
