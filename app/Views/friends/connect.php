@@ -70,7 +70,8 @@
                                 <p class="user-status text-muted">Đang online</p>
                             </div>
                             <div class="user-actions">
-                                <button class="action-btn message-btn">
+                                <button class="action-btn message-btn"
+                                    onclick="window.location.href='/chat?friend_id=<?= $f['id'] ?>'">
                                     <i class="fas fa-comment"></i>
                                 </button>
                                 <div class="dropdown">

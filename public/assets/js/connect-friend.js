@@ -30,3 +30,20 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+let lastMessageId = 0;
+
+setInterval(() => {
+    const friendId = document.querySelector('input[name="receiver_id"]').value;
+    fetch(`/chat/fetch?friend_id=${friendId}&after_id=${lastMessageId}`)
+        .then(res => res.json())
+        .then(data => {
+            const chatBox = document.getElementById('chatBox');
+            data.messages.forEach(m => {
+                const div = document.createElement('div');
+                div.innerHTML = `<strong>${m.sender_id == CURRENT_USER_ID ? 'Bạn' : FRIEND_NAME}:</strong> ${m.content}`;
+                chatBox.appendChild(div);
+                lastMessageId = m.id;
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        });
+}, 1000);

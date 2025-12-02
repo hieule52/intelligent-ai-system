@@ -22,15 +22,10 @@ $router->get('/ai-chat', 'AiChatController@index');
 $router->post('/ai-chat', 'AiChatController@index');
 // Friendship routes
 $router->get('/friends', 'FriendshipController@connect');
-
-// Gửi lời mời
 $router->post('/friend/send', 'FriendshipController@send');
-
-// Chấp nhận lời mời
 $router->post('/friend/accept', 'FriendshipController@accept');
-
-// Từ chối
 $router->post('/friend/decline', 'FriendshipController@decline');
-
-// Hủy bạn bè
 $router->post('/friend/remove', 'FriendshipController@remove');
+// Chat routes
+$router->post('/chat/send', 'ChatController@sendMessage');
+$router->get('/chat', 'ChatController@chatWithFriend'); // nhận $_GET['friend_id']
