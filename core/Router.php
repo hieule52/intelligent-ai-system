@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Core;
+
 class Router
 {
     private $routes = [
@@ -22,7 +24,7 @@ class Router
         $method = $_SERVER['REQUEST_METHOD'];
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-        // Nếu web chạy trong /public
+        // Nếu chạy trong thư mục public/
         $uri = str_replace('/public', '', $uri);
 
         if (!isset($this->routes[$method][$uri])) {
@@ -31,10 +33,14 @@ class Router
         }
 
         $action = $this->routes[$method][$uri];
-        list($controller, $methodCall) = explode('@', $action);
+        list($controllerName, $methodCall) = explode('@', $action);
 
-        require_once __DIR__ . '/../app/Controllers/' . $controller . '.php';
-        $controllerObj = new $controller;
-        $controllerObj->$methodCall();
+        // FULL namespace controller
+        $fullController = "App\\Controllers\\$controllerName";
+
+        // Khởi tạo controller nhờ Composer autoload
+        $controllerObj = new $fullController();
+
+        return $controllerObj->$methodCall();
     }
 }
