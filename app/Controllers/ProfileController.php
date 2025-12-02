@@ -1,119 +1,142 @@
 <?php
-// Không cần session_start() (đã ở index.php)
 
-require_once __DIR__ . '/../Models/UserModel.php';
+namespace App\Controllers;
 
-class ProfileController
+use App\Core\Controller;
+use App\Models\UserModel;
+
+class ProfileController extends Controller
 {
     private $userModel;
 
     public function __construct()
     {
         $this->userModel = new UserModel();
-        // Check login
+
+        // Kiểm tra đăng nhập
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
             exit;
         }
     }
 
-    // Hiển thị profile
+    // Trang profile
     public function index()
     {
         $user_id = $_SESSION['user_id'];
         $user = $this->userModel->getFullUser($user_id);
+
         if (!$user) {
-            header('Location: /');  // Nếu lỗi
+            header('Location: /');
             exit;
         }
-        // Cập nhật session username nếu thay đổi
+
+        // Cập nhật username trong session
         $_SESSION['username'] = $user['username'];
-        require_once __DIR__ . '/../Views/profile.php';
+
+        return $this->view("profile", [
+            "user" => $user,
+            "success" => $_SESSION['success'] ?? null,
+            "error" => null
+        ]);
     }
 
+    // Update profile
     public function update()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Location: /profile');
-            return;
+            exit;
         }
 
         $user_id = $_SESSION['user_id'];
         $username = trim($_POST['username'] ?? '');
         $email = trim($_POST['email'] ?? '');
-        $avatar_path = null;  // Path mới
+        $avatar_path = null;
 
-        if (empty($username) || empty($email)) {
-            $error = 'Vui lòng điền đầy đủ thông tin!';
-            $user = $this->userModel->getFullUser($user_id);
-            require_once __DIR__ . '/../Views/profile.php';
-            return;
+        // Validate
+        if (!$username || !$email) {
+            return $this->reloadWithError("Vui lòng điền đầy đủ thông tin!");
         }
 
-        // Xử lý upload avatar nếu có file
+        // Upload avatar nếu có
         if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
-            $file = $_FILES['avatar'];
-            $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
-            $max_size = 2 * 1024 * 1024;  // 2MB
+            $upload = $this->handleAvatarUpload($user_id);
 
-            if (!in_array($file['type'], $allowed_types)) {
-                $error = 'Chỉ chấp nhận file JPG, PNG, GIF!';
-                $user = $this->userModel->getFullUser($user_id);
-                require_once __DIR__ . '/../Views/profile.php';
-                return;
+            if (!$upload['success']) {
+                return $this->reloadWithError($upload['message']);
             }
 
-            if ($file['size'] > $max_size) {
-                $error = 'File quá lớn! Tối đa 2MB.';
-                $user = $this->userModel->getFullUser($user_id);
-                require_once __DIR__ . '/../Views/profile.php';
-                return;
-            }
-
-            // Rename file: user_id_timestamp.ext
-            $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-            $avatar_path = $user_id . '_' . time() . '.' . $ext;
-
-            // Đường dẫn thư mục upload
-            $upload_dir = __DIR__ . '/../../public/assets/avatars/';
-
-            // TỰ TẠO THƯ MỤC NẾU CHƯA CÓ (sửa lỗi chính)
-            if (!is_dir($upload_dir)) {
-                if (!mkdir($upload_dir, 0755, true)) {
-                    $error = 'Không thể tạo thư mục avatars! Kiểm tra quyền thư mục public.';
-                    $user = $this->userModel->getFullUser($user_id);
-                    require_once __DIR__ . '/../Views/profile.php';
-                    return;
-                }
-            }
-
-            // Debug đường dẫn (TẠM, xóa sau khi test OK)
-            // echo "Upload dir: " . $upload_dir . $avatar_path . "<br>";  // Uncomment để test
-
-            // Move file
-            if (!move_uploaded_file($file['tmp_name'], $upload_dir . $avatar_path)) {
-                $error = 'Lỗi upload file! Kiểm tra quyền thư mục avatars.';
-                $user = $this->userModel->getFullUser($user_id);
-                require_once __DIR__ . '/../Views/profile.php';
-                return;
-            }
-
-            // Xóa avatar cũ nếu có
-            $old_user = $this->userModel->getById($user_id);
-            if ($old_user['avatar'] && file_exists($upload_dir . $old_user['avatar'])) {
-                unlink($upload_dir . $old_user['avatar']);
-            }
+            $avatar_path = $upload['filename'];
         }
 
-        $result = $this->userModel->updateProfile($user_id, $username, $email, $avatar_path);
-        if ($result['success']) {
-            $_SESSION['success'] = $result['message'];
+        // Update db
+        $update = $this->userModel->updateProfile($user_id, $username, $email, $avatar_path);
+
+        if ($update['success']) {
+            $_SESSION['success'] = $update['message'];
             header('Location: /profile');
             exit;
-        } else {
-            $error = $result['message'];
-            $user = $this->userModel->getFullUser($user_id);
-            require_once __DIR__ . '/../Views/profile.php';
         }
+
+        return $this->reloadWithError($update['message']);
+    }
+
+
+    /** ------------------------------------
+     *  HÀM PHỤ: Reload profile với lỗi
+     * -----------------------------------*/
+    private function reloadWithError($msg)
+    {
+        $user = $this->userModel->getFullUser($_SESSION['user_id']);
+
+        return $this->view("profile", [
+            "user" => $user,
+            "error" => $msg,
+            "success" => null
+        ]);
+    }
+
+
+    /** ------------------------------------
+     *  HÀM PHỤ: Upload avatar
+     * -----------------------------------*/
+    private function handleAvatarUpload($user_id)
+    {
+        $file = $_FILES['avatar'];
+        $allowed = ['image/jpeg', 'image/png', 'image/gif'];
+        $max_size = 2 * 1024 * 1024; // 2MB
+
+        if (!in_array($file['type'], $allowed)) {
+            return ['success' => false, 'message' => 'Chỉ chấp nhận ảnh JPG, PNG hoặc GIF!'];
+        }
+
+        if ($file['size'] > $max_size) {
+            return ['success' => false, 'message' => 'File ảnh quá lớn! Tối đa 2MB.'];
+        }
+
+        $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+        $filename = $user_id . '_' . time() . '.' . $ext;
+
+        $upload_dir = __DIR__ . '/../../public/assets/avatars/';
+
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0755, true);
+        }
+
+        if (!move_uploaded_file($file['tmp_name'], $upload_dir . $filename)) {
+            return ['success' => false, 'message' => 'Lỗi upload hình ảnh!'];
+        }
+
+        // Xóa avatar cũ nếu tồn tại
+        $old = $this->userModel->getById($user_id);
+        if ($old && $old['avatar'] && file_exists($upload_dir . $old['avatar'])) {
+            unlink($upload_dir . $old['avatar']);
+        }
+
+        return [
+            'success' => true,
+            'filename' => $filename
+        ];
     }
 }

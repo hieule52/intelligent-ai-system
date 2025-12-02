@@ -40,8 +40,10 @@
 
                         <!-- Success message từ register -->
                         <?php if (isset($_SESSION['success'])): ?>
-                            <div class="alert alert-success mb-4"><?php echo $_SESSION['success'];
-                                                                    unset($_SESSION['success']); ?></div>
+                            <div class="alert alert-success mb-4">
+                                <?php echo $_SESSION['success'];
+                                unset($_SESSION['success']); ?>
+                            </div>
                         <?php endif; ?>
 
                         <!-- Error message -->

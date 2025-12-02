@@ -1,24 +1,28 @@
 <?php
 
-class AssistantAIController
+namespace App\Controllers;
+
+use App\Core\Controller;
+
+class AssistantAIController extends Controller
 {
     public function index()
     {
-        require_once __DIR__ . '/../Views/assistantai.php';
+        return $this->view("assistantai");
     }
 
     public function chat()
     {
-        require_once __DIR__ . '/../Views/ai/chat.php';
+        return $this->view("ai/chat");
     }
 
     public function textToSpeech()
     {
-        require_once __DIR__ . '/../Views/ai/text-to-speech.php';
+        return $this->view("ai/text-to-speech");
     }
 
     public function imageGenerator()
     {
-        require_once __DIR__ . '/../Views/ai/image-generator.php';
+        return $this->view("ai/image-generator");
     }
 }
