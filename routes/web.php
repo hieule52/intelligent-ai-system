@@ -20,3 +20,12 @@ $router->post('/profile', 'ProfileController@update');  // Giờ handle file
 //AI chat route
 $router->get('/ai-chat', 'AiChatController@index');
 $router->post('/ai-chat', 'AiChatController@index');
+// Friendship routes
+$router->get('/friends', 'FriendshipController@connect');
+$router->post('/friend/send', 'FriendshipController@send');
+$router->post('/friend/accept', 'FriendshipController@accept');
+$router->post('/friend/decline', 'FriendshipController@decline');
+$router->post('/friend/remove', 'FriendshipController@remove');
+// Chat routes
+$router->post('/chat/send', 'ChatController@sendMessage');
+$router->get('/chat', 'ChatController@chatWithFriend'); // nhận $_GET['friend_id']

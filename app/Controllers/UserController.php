@@ -76,7 +76,7 @@ class UserController extends Controller
         if ($result['success']) {
             $_SESSION['user_id']  = $result['user']['id'];
             $_SESSION['username'] = $result['user']['username'];
-
+            $_SESSION['avatar']   = $result['user']['avatar'] ?: 'default.png';
             unset($_SESSION['success']);
 
             return header('Location: /');
