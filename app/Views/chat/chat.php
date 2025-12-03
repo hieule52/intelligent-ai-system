@@ -22,12 +22,31 @@
                 Chat với <?= htmlspecialchars($friend['username']) ?>
             </div>
             <div class="chat-box" id="chatBox">
-                <?php foreach ($messages as $m): ?>
-                    <div class="message <?= $m['sender_id'] == $_SESSION['user_id'] ? 'sent' : 'received' ?>">
-                        <?= htmlspecialchars($m['content']) ?>
+                <?php foreach ($messages as $m):
+                    $isSent = $m['sender_id'] == $_SESSION['user_id'];
+                    $avatar = $isSent ? $_SESSION['avatar'] : ($friend['avatar'] ?: 'default.png');
+
+                ?>
+                    <div class="message-wrapper <?= $isSent ? 'sent' : 'received' ?>">
+                        <?php if (!$isSent): ?>
+                            <div class="message-avatar">
+                                <img src="/assets/avatars/<?= htmlspecialchars($avatar) ?>" alt="avatar">
+                            </div>
+                        <?php endif; ?>
+
+                        <div class="message">
+                            <?= htmlspecialchars($m['content']) ?>
+                        </div>
+
+                        <?php if ($isSent): ?>
+                            <div class="message-avatar">
+                                <img src="/assets/avatars/<?= htmlspecialchars($avatar) ?>" alt="avatar">
+                            </div>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
+
             <form id="chatForm" class="chat-input">
                 <input type="text" id="msgInput" placeholder="Nhập tin nhắn..." required>
                 <button type="submit">Gửi</button>
@@ -41,7 +60,8 @@
     <script>
         const CURRENT_USER_ID = <?= $_SESSION['user_id'] ?>;
         const FRIEND_ID = <?= $friend['id'] ?>;
-        const FRIEND_NAME = "<?= addslashes($friend['username']) ?>";
+        const CURRENT_AVATAR = "<?= addslashes($_SESSION['avatar']) ?>";
+        const FRIEND_AVATAR = "<?= addslashes($friend['avatar']) ?>";
 
         const ws = new WebSocket("ws://localhost:8080");
 
@@ -56,11 +76,30 @@
             const data = JSON.parse(event.data);
             if (data.type === "message") {
                 const chatBox = document.getElementById("chatBox");
-                const div = document.createElement("div");
-                div.classList.add("message");
-                div.classList.add(data.sender_id == CURRENT_USER_ID ? "sent" : "received");
-                div.textContent = data.content;
-                chatBox.appendChild(div);
+                const divWrapper = document.createElement("div");
+                divWrapper.classList.add("message-wrapper");
+                const isSent = data.sender_id == CURRENT_USER_ID;
+                divWrapper.classList.add(isSent ? "sent" : "received");
+
+                const avatarDiv = document.createElement("div");
+                avatarDiv.classList.add("message-avatar");
+                const img = document.createElement("img");
+                img.src = isSent ? CURRENT_AVATAR : FRIEND_AVATAR;
+                avatarDiv.appendChild(img);
+
+                const msgDiv = document.createElement("div");
+                msgDiv.classList.add("message");
+                msgDiv.textContent = data.content;
+
+                if (isSent) {
+                    divWrapper.appendChild(msgDiv);
+                    divWrapper.appendChild(avatarDiv);
+                } else {
+                    divWrapper.appendChild(avatarDiv);
+                    divWrapper.appendChild(msgDiv);
+                }
+
+                chatBox.appendChild(divWrapper);
                 chatBox.scrollTop = chatBox.scrollHeight;
             }
         };
@@ -78,6 +117,7 @@
             document.getElementById("msgInput").value = "";
         });
 
+        // Scroll xuống dưới khi load trang
         const chatBox = document.getElementById("chatBox");
         chatBox.scrollTop = chatBox.scrollHeight;
     </script>

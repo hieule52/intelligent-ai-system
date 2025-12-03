@@ -1,35 +1,6 @@
 /* public/assets/css/chat.css */
-.chat-box .message {
-    margin: 5px 0;
-    padding: 8px 12px;
-    border-radius: 20px;
-    max-width: 70%;
-    display: inline-block;
-    clear: both;
-}
 
-.chat-box .sent {
-    background: #667eea;
-    color: white;
-    float: right;
-    text-align: right;
-}
-
-.chat-box .received {
-    background: #e2e8f0;
-    color: #333;
-    float: left;
-    text-align: left;
-}
-
-.chat-box::-webkit-scrollbar {
-    width: 6px;
-}
-
-.chat-box::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 3px;
-}
+/* Container chat */
 .chat-container {
     max-width: 800px;
     margin: 30px auto;
@@ -43,6 +14,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+/* Header */
 .chat-header {
     background: #667eea;
     color: white;
@@ -51,27 +23,66 @@
     font-size: 1.2rem;
 }
 
+/* Chat box */
 .chat-box {
     flex: 1;
     padding: 15px;
     overflow-y: auto;
     background: #e9ecef;
+    display: flex;
+    flex-direction: column;
 }
 
+/* Scrollbar */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+/* Message wrapper */
 .message-wrapper {
     display: flex;
     align-items: flex-end;
     margin-bottom: 10px;
 }
 
+/* Sent messages (current user) */
 .message-wrapper.sent {
     justify-content: flex-end;
 }
 
+.message-wrapper.sent .message {
+    background: #667eea;
+    color: white;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* Received messages (friend) */
 .message-wrapper.received {
     justify-content: flex-start;
 }
 
+.message-wrapper.received .message {
+    background: #dee2e6;
+    color: #333;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+/* Avatar */
 .message-avatar {
     width: 40px;
     height: 40px;
@@ -85,27 +96,15 @@
     object-fit: cover;
 }
 
+/* Message bubble */
 .message {
     max-width: 70%;
     padding: 10px 15px;
     border-radius: 20px;
     word-wrap: break-word;
-    margin-left: 10px;
-    margin-right: 10px;
 }
 
-.sent .message {
-    background: #667eea;
-    color: white;
-    border-bottom-right-radius: 0;
-}
-
-.received .message {
-    background: #dee2e6;
-    color: #333;
-    border-bottom-left-radius: 0;
-}
-
+/* Input form */
 .chat-input {
     display: flex;
     border-top: 1px solid #ccc;

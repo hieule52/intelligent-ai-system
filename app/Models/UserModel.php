@@ -42,7 +42,7 @@ class UserModel
     public function login($email, $password)
     {
         $stmt = $this->db->prepare("
-            SELECT id, username, email, password_hash
+            SELECT id, username, email, password_hash, avatar
             FROM users
             WHERE email = ?
         ");
