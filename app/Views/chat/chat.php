@@ -60,8 +60,9 @@
     <script>
         const CURRENT_USER_ID = <?= $_SESSION['user_id'] ?>;
         const FRIEND_ID = <?= $friend['id'] ?>;
-        const CURRENT_AVATAR = "<?= addslashes($_SESSION['avatar']) ?>";
-        const FRIEND_AVATAR = "<?= addslashes($friend['avatar']) ?>";
+        const CURRENT_AVATAR = "/assets/avatars/<?= addslashes($_SESSION['avatar'] ?: 'default.png') ?>";
+        const FRIEND_AVATAR = "/assets/avatars/<?= addslashes($friend['avatar'] ?: 'default.png') ?>";
+
 
         const ws = new WebSocket("ws://localhost:8080");
 
