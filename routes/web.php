@@ -29,3 +29,5 @@ $router->post('/friend/remove', 'FriendshipController@remove');
 // Chat routes
 $router->post('/chat/send', 'ChatController@sendMessage');
 $router->get('/chat', 'ChatController@chatWithFriend'); // nhận $_GET['friend_id']
+// admin
+$router->get('/management', 'ManagementController@dashboard');
