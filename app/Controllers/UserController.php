@@ -51,8 +51,11 @@ class UserController extends Controller
 
     public function showLogin()
     {
+        // Unset success ở controller để tránh flash lại khi refresh (tùy chọn, view cũng có thể unset)
+        $success = $_SESSION['success'] ?? null;
+        unset($_SESSION['success']);
         return $this->view("auth/login", [
-            "success" => $_SESSION['success'] ?? null
+            "success" => $success
         ]);
     }
 
@@ -76,7 +79,7 @@ class UserController extends Controller
         if ($result['success']) {
             $_SESSION['user_id']  = $result['user']['id'];
             $_SESSION['username'] = $result['user']['username'];
-
+            $_SESSION['avatar']   = $result['user']['avatar'] ?: 'default.png';
             unset($_SESSION['success']);
 
             return header('Location: /');
