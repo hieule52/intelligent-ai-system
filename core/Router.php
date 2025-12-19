@@ -12,6 +12,7 @@ class Router
     public function get($uri, $action)
     {
         $this->routes['GET'][$uri] = $action;
+        //$this->routes['GET']['/'] = 'HomeController@index';
     }
 
     public function post($uri, $action)
@@ -25,7 +26,7 @@ class Router
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
         // Nếu chạy trong thư mục public/
-        $uri = str_replace('/public', '', $uri);
+        $uri = str_replace('/public', '', $uri); // bỏ public
 
         if (!isset($this->routes[$method][$uri])) {
             echo "404 Not Found: $uri";
@@ -33,7 +34,10 @@ class Router
         }
 
         $action = $this->routes[$method][$uri];
+        // $action = 'ChatController@chatWithFriend';
         list($controllerName, $methodCall) = explode('@', $action);
+        //$controllerName = "ChatController";
+        //$methodCall = "chatWithFriend";
 
         // FULL namespace controller
         $fullController = "App\\Controllers\\$controllerName";
@@ -42,5 +46,6 @@ class Router
         $controllerObj = new $fullController();
 
         return $controllerObj->$methodCall();
+        // $controllerObj->chatWithFriend();
     }
 }

@@ -22,6 +22,7 @@ class Gemini
             "contents" => [
                 [
                     "parts" => [
+                        ["text" => "Bạn là trợ lý AI học tập. Luôn trả lời bằng tiếng Việt."],
                         ["text" => $prompt]
                     ]
                 ]
@@ -39,7 +40,10 @@ class Gemini
             ],
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POSTFIELDS => $json,
-            CURLOPT_TIMEOUT => 15
+            CURLOPT_TIMEOUT => 15,
+            // Fix SSL certificate error (for development only)
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false
         ]);
 
         $result = curl_exec($ch);
