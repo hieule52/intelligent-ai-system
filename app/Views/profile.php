@@ -81,6 +81,23 @@
                                     Thành viên từ:
                                     <?php echo date('d/m/Y', strtotime($user['created_at'])); ?>
                                 </p>
+
+                                <!-- Hiển thị Vai trò (Admin hoặc User) -->
+                                <p class="mb-1 fw-bold text-primary">
+                                    👑 Vai trò:
+                                    <span class="badge <?php echo ($user['is_admin'] ?? 0) == 1 ? 'bg-warning text-dark' : 'bg-secondary'; ?>">
+                                        <?php echo ($user['is_admin'] ?? 0) == 1 ? 'Admin' : 'User'; ?>
+                                    </span>
+                                </p>
+
+                                <!-- Hiển thị Trạng thái (VIP hoặc Thành viên thường) -->
+                                <p class="mb-1 fw-bold text-info">
+                                    ⭐ Trạng thái:
+                                    <span class="badge <?php echo ($user['is_vip'] ?? 0) == 1 ? 'bg-info text-white' : 'bg-secondary'; ?>">
+                                        <?php echo ($user['is_vip'] ?? 0) == 1 ? 'VIP' : 'Thành viên thường'; ?>
+                                    </span>
+                                </p>
+
                                 <p class="fw-bold fs-5 mb-4">
                                     👥 Số bạn bè: <?php echo $user['friend_count'] ?? 0; ?>
                                 </p>

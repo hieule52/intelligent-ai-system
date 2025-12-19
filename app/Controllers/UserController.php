@@ -77,9 +77,12 @@ class UserController extends Controller
         $result = $this->userModel->login($email, $password);
 
         if ($result['success']) {
-            $_SESSION['user_id']  = $result['user']['id'];
-            $_SESSION['username'] = $result['user']['username'];
-            $_SESSION['avatar']   = $result['user']['avatar'] ?: 'default.png';
+            $user = $result['user']; // Lấy user để dễ đọc code
+            $_SESSION['user_id']  = $user['id'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['avatar']   = $user['avatar'] ?: 'default.png';
+            $_SESSION['is_admin'] = $user['is_admin']; 
+            $_SESSION['is_vip'] = $user['is_vip'];
             unset($_SESSION['success']);
 
             return header('Location: /');
