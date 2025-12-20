@@ -4,7 +4,7 @@ namespace App\Core;
 
 class Groq
 {
-    public static function ask($prompt)
+    public static function ask($prompt, $systemPrompt = null)
     {
         if (empty($prompt)) {
             return "❗ Bạn chưa nhập nội dung.";
@@ -18,6 +18,11 @@ class Groq
 
         $url = "https://api.groq.com/openai/v1/chat/completions";
 
+        // Default system prompt nếu không truyền vào
+        if ($systemPrompt === null) {
+            $systemPrompt = "Bạn là trợ lý AI học tập. Luôn trả lời bằng tiếng Việt.";
+        }
+
         // Escape prompt ko sài cũng ok thì phải
         $escapedPrompt = str_replace(
             ["\\", "\"", "\n", "\r", "\t"],
@@ -30,7 +35,7 @@ class Groq
             "messages" => [
                 [
                     "role" => "system",
-                    "content" => "Bạn là trợ lý AI học tập. Luôn trả lời bằng tiếng Việt."
+                    "content" => $systemPrompt
                 ],
                 [
                     "role" => "user",
@@ -49,7 +54,7 @@ class Groq
                 "Authorization: Bearer $apiKey"
             ],
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POSTFIELDS => $json,  
+            CURLOPT_POSTFIELDS => $json,
             CURLOPT_TIMEOUT => 30, //Nếu 30s chưa có kết quả → lỗi thôi ae
             // Fix SSL certificate error (for development only)
             CURLOPT_SSL_VERIFYPEER => false,

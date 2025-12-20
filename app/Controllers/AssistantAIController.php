@@ -16,13 +16,5 @@ class AssistantAIController extends Controller
         return $this->view("ai/chat");
     }
 
-    public function textToSpeech()
-    {
-        return $this->view("ai/text-to-speech");
-    }
-
-    public function imageGenerator()
-    {
-        return $this->view("ai/image-generator");
-    }
+  
 }

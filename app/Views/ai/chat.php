@@ -77,37 +77,25 @@
                             </div>
 
                             <!-- HISTORY FROM DATABASE -->
-                            <?php if (!empty($messages)): ?>
-                                <?php foreach ($messages as $msg): ?>
+                            <?php if (!empty($chatHistory)): ?>
+                                <?php foreach ($chatHistory as $chat): ?>
 
                                     <!-- USER MESSAGE -->
-                                    <?php if (!empty($msg['inputText'])): ?>
-                                        <div class="message user-message">
-                                            <div class="message-content">
-                                                <div class="message-bubble">
-                                                    <?= htmlspecialchars($msg['inputText']) ?>
-                                                </div>
+                                    <div class="message user-message">
+                                        <div class="message-content">
+                                            <div class="message-bubble">
+                                                <?= nl2br(htmlspecialchars($chat['input_text'])) ?>
                                             </div>
-                                            <div class="message-avatar"><i class="fas fa-user"></i></div>
                                         </div>
-                                    <?php endif; ?>
+                                        <div class="message-avatar"><i class="fas fa-user"></i></div>
+                                    </div>
 
-                                    <!-- AI MESSAGE -->
+                                    <!-- AI RESPONSE -->
                                     <div class="message ai-message">
                                         <div class="message-avatar"><i class="fas fa-robot"></i></div>
                                         <div class="message-content">
                                             <div class="message-bubble">
-
-                                                <?php if ($msg['type'] === 'chat'): ?>
-                                                    <?= $msg['outputText'] ?>
-
-                                                <?php elseif ($msg['type'] === 'tts'): ?>
-                                                    <audio controls src="<?= $msg['outputUrl'] ?>"></audio>
-
-                                                <?php elseif ($msg['type'] === 'image'): ?>
-                                                    <img src="<?= $msg['outputUrl'] ?>" style="max-width: 200px;">
-                                                <?php endif; ?>
-
+                                                <?= nl2br(htmlspecialchars($chat['output_text'])) ?>
                                             </div>
                                         </div>
                                     </div>

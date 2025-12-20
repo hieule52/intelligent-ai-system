@@ -4,36 +4,54 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Core\Groq;
+use App\Models\ChatHistoryModel;
 
 class AiChatController extends Controller
 {
+    private $chatHistoryModel;
+
+    public function __construct()
+    {
+        $this->chatHistoryModel = new ChatHistoryModel();
+    }
+
     public function index()
     {
         $response = null;
         $userMessage = null;
+        $chatHistory = [];
 
-        $raw = file_get_contents("php://input"); // Lấy dữ liệu raw từ request message
-        $json = json_decode($raw, true); // Chuyển đổi dữ liệu raw thành mảng
+        // Lấy user ID từ session
+        $userId = $_SESSION['user_id'] ?? null;
 
-        if ($json && isset($json["message"])) { // Kiểm tra có message trong mảng không
-            $userMessage = trim($json["message"]); // Loại bỏ khoảng trắng
-            if ($userMessage !== "") { // Kiểm tra message có rỗng không
-                $response = Groq::ask($userMessage); // Gửi message đến Groq
-                echo $response; // Trả về response
+        // Load lịch sử chat nếu user đã đăng nhập
+        if ($userId) {
+            $chatHistory = $this->chatHistoryModel->getHistoryByType($userId, 'chat');
+        }
+
+        $raw = file_get_contents("php://input");
+        $json = json_decode($raw, true);
+
+        if ($json && isset($json["message"])) {
+            $userMessage = trim($json["message"]);
+            if ($userMessage !== "") {
+                // Gọi AI
+                $response = Groq::ask($userMessage);
+
+                // Lưu vào database nếu user đã đăng nhập
+                if ($userId && $response) {
+                    $this->chatHistoryModel->saveByType($userId, 'chat', $userMessage, $response);
+                }
+
+                echo $response;
                 exit;
             }
         }
 
-        // if ($_SERVER["REQUEST_METHOD"] === "POST") { // sài html
-        //     $userMessage = trim($_POST["message"] ?? "");
-        //     if ($userMessage !== "") {
-        //         $response = Groq::ask($userMessage);
-        //     }
-        // }
-
         return $this->view("ai/chat", [
             "response" => $response,
-            "userMessage" => $userMessage
+            "userMessage" => $userMessage,
+            "chatHistory" => $chatHistory
         ]);
     }
 }

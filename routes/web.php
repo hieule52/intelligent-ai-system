@@ -5,9 +5,8 @@ $router->get('/about', 'AboutController@about');
 
 // Assistant AI routes
 $router->get('/assistantai', 'AssistantAIController@index');
-$router->get('/ai/chat', 'AssistantAIController@chat');
-$router->get('/ai/text-to-speech', 'AssistantAIController@textToSpeech');
-$router->get('/ai/image-generator', 'AssistantAIController@imageGenerator');
+$router->get('/ai/text-to-speech', 'AiTTSController@index');
+$router->get('/ai/image-generator', 'AiImagesController@index');
 // Routes mới cho User
 $router->get('/register', 'UserController@showRegister');
 $router->post('/register', 'UserController@register');
@@ -20,6 +19,15 @@ $router->post('/profile', 'ProfileController@update');  // Giờ handle file
 //AI chat route
 $router->get('/ai-chat', 'AiChatController@index');
 $router->post('/ai-chat', 'AiChatController@index');
+//AI homework solver route
+$router->get('/ai/homework-solver', 'AiHomeworkController@index');
+$router->post('/ai/homework-solver', 'AiHomeworkController@index');
+//AI quiz generator route
+$router->get('/ai/quiz-generator', 'AiQuizController@index');
+$router->post('/ai/quiz-generator', 'AiQuizController@index');
+//AI summarizer route
+$router->get('/ai/summarizer', 'AiSummarizerController@index');
+$router->post('/ai/summarizer', 'AiSummarizerController@index');
 // Friendship routes
 $router->get('/friends', 'FriendshipController@connect');
 $router->post('/friend/send', 'FriendshipController@send');

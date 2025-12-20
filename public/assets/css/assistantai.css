@@ -140,6 +140,30 @@
   background: linear-gradient(45deg, #ff6b6b, #ff8e53);
 }
 
+.ai-feature-card.homework:hover {
+  border-color: #ffc107;
+}
+
+.ai-feature-card.homework .ai-feature-btn {
+  background: linear-gradient(45deg, #ffc107, #ff9800);
+}
+
+.ai-feature-card.summarizer:hover {
+  border-color: #17a2b8;
+}
+
+.ai-feature-card.summarizer .ai-feature-btn {
+  background: linear-gradient(45deg, #17a2b8, #20c997);
+}
+
+.ai-feature-card.quiz:hover {
+  border-color: #e83e8c;
+}
+
+.ai-feature-card.quiz .ai-feature-btn {
+  background: linear-gradient(45deg, #e83e8c, #fd7e14);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .assistant-hero h1 {

@@ -6,11 +6,13 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  padding: 1rem 0; /* Thêm padding dọc cho thoáng hơn */
 }
 
 .logo {
   display: flex;
   align-items: center;
+  margin-left: -1rem; /* Đẩy logo qua trái một chút */
 }
 
 .logo .emoji {
@@ -29,6 +31,8 @@
   font-weight: 500;
   transition: color 0.3s;
   color: #333 !important;
+  margin-right: 1.5rem; /* Khoảng cách giữa các menu */
+  white-space: nowrap; /* Không cho chữ xuống dòng */
 }
 
 .nav-link:hover {

@@ -3,7 +3,6 @@
 namespace App\Core;
 
 use App\Core\Database;
-use PDO;
 
 class Model
 {
@@ -17,7 +16,7 @@ class Model
 
     public function query($sql, $params = [])
     {
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->db->prepare($sql); 
         $stmt->execute($params);
         return $stmt;
     }
