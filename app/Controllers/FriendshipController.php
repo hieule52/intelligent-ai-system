@@ -13,6 +13,10 @@ class FriendshipController extends Controller
     // Trang kết nối bạn bè
     public function connect()
     {
+        if (!isset($_SESSION['user_id'])) {
+            header("Location: /login"); // Hoặc route login của bạn
+            exit;
+        }
         $currentUser = $_SESSION['user_id'];
 
         $friendModel = new FriendshipModel();
