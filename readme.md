@@ -54,8 +54,3 @@ php -S localhost:8000
   - Mở 2 teminal:
     + 1 cái chạy php server.php
     + 1 cái chạy php -S localhost:8000 -t public hoặc php -S localhost:8000 ( cách này thì phải cd vào public)
-
-thêm file .env
-
-    VIP_SECRET=VIP_2025_SUPER_SECRET_9xKQm
-    VIP_AMOUNT=5000
