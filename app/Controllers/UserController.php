@@ -11,8 +11,10 @@ class UserController extends Controller
 
     public function __construct()
     {
+        if (session_status() === PHP_SESSION_NONE) session_start();
         $this->userModel = new UserModel();
     }
+
 
     public function showRegister()
     {
@@ -81,8 +83,8 @@ class UserController extends Controller
             $_SESSION['user_id']  = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['avatar']   = $user['avatar'] ?: 'default.png';
-            $_SESSION['is_admin'] = $user['is_admin']; 
-            $_SESSION['is_vip'] = $user['is_vip'];
+            $_SESSION['is_admin'] = (int)$user['is_admin'];
+            $_SESSION['is_vip']   = (int)$user['is_vip'];
             unset($_SESSION['success']);
 
             return header('Location: /');

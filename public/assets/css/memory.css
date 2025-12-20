@@ -1,0 +1,246 @@
+.memory-wrap {
+  padding: 28px 0 40px;
+}
+
+.memory-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.memory-title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.memory-subtitle {
+  margin: 6px 0 0;
+  opacity: .8;
+}
+
+.memory-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.memory-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  margin-bottom: 14px;
+}
+
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bar-label {
+  font-size: 13px;
+  opacity: .85;
+  margin-right: 6px;
+}
+
+.bar-right {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.stat {
+  min-width: 86px;
+  text-align: right;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  opacity: .8;
+}
+
+.stat-value {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.memory-board {
+  display: grid;
+  gap: 10px;              
+  padding: 10px;          
+  border-radius: 16px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+
+/* Card */
+.m-card{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transform-style: preserve-3d;
+  transition: transform .35s ease, opacity .4s ease;
+}
+
+/* Ghép đúng: giữ hình */
+.m-card.is-matched{
+  pointer-events: none;
+  transform: rotateY(180deg);
+  box-shadow: 0 0 0 3px #28a745;
+}
+
+/* Sau 2s: ẩn đi */
+.m-card.is-hide{
+  opacity: 0;
+  transform: rotateY(180deg) scale(0.8);
+}
+
+
+.m-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+
+.m-front {
+  background: rgba(255,255,255,.10);
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.m-back {
+  transform: rotateY(180deg);
+  background: rgba(255,255,255,.14);
+  font-size: 34px;
+}
+
+.m-card.is-matched .m-back {
+  outline: 2px solid rgba(25, 135, 84, .55);
+}
+
+.memory-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: .85;
+}
+
+/* Modal */
+.memory-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.60);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.memory-modal.show { display: flex; }
+
+.memory-modal-card {
+  width: min(520px, 100%);
+  border-radius: 18px;
+  background: #121212;
+  border: 1px solid rgba(255,255,255,.10);
+  padding: 16px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.45);
+}
+
+.modal-title {
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.modal-desc {
+  margin-top: 6px;
+  opacity: .85;
+}
+
+.modal-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 14px;
+}
+
+.pill {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.10);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Responsive grid sizes (set by JS via CSS variables too) */
+.memory-board[data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+}
+.memory-board[data-cols="6"] {
+  grid-template-columns: repeat(6, minmax(70px, 1fr));
+}
+
+@media (max-width: 768px) {
+  .memory-board[data-cols="6"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .m-card {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .memory-board {
+    gap: 8px;
+    padding: 8px;
+  }
+  .memory-board[data-cols="4"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .m-front { font-size: 20px; }
+  .m-back { font-size: 26px; }
+}
+
+.m-card.is-hide{
+  opacity: 0 !important;
+  transform: rotateY(180deg) scale(0.8) !important;
+  pointer-events: none;
+}
+/* Lật bài */
+.m-card.is-flipped{
+  transform: rotateY(180deg);
+}
+.memory-board{
+  perspective: 1000px;
+}
+.m-card:hover {
+  transform: translateY(-2px);
+}
