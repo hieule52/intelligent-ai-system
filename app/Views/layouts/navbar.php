@@ -14,18 +14,24 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/">🏠 Trang chủ</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/assistantai">💬 Trợ lý AI</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/friends">👥 Bạn bè</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/games">🎮 Giải trí</a>
-                </li>
+                
+                <?php if (isset($_SESSION['user_id'])): ?>
+                    <!-- Chỉ hiển thị khi đã đăng nhập -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/assistantai">💬 Trợ lý AI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/friends">👥 Bạn bè</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/games">🎮 Giải trí</a>
+                    </li>
+                <?php endif; ?>
+                
                 <li class="nav-item">
                     <a class="nav-link" href="/about">ℹ️ Giới thiệu</a>
                 </li>
+                
                 <?php if ((int)($_SESSION['is_admin'] ?? 0) === 1): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/management">🔧 Quản lý</a>

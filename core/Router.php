@@ -33,6 +33,42 @@ class Router
             return;
         }
 
+        // ===== KIỂM TRA AUTHENTICATION =====
+        // Danh sách routes công khai (không cần đăng nhập)
+        $publicRoutes = ['/', '/about', '/login', '/register', '/logout'];
+        
+        // Nếu không phải route công khai và chưa đăng nhập
+        if (!in_array($uri, $publicRoutes)) {
+            if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
+                // Lưu URL để redirect sau khi login
+                $_SESSION['redirect_after_login'] = $uri;
+                
+                // Redirect về login
+                header('Location: /login');
+                exit;
+            }
+        }
+
+        // Kiểm tra admin routes
+        $adminRoutes = ['/management', '/admin'];
+        $isAdminRoute = false;
+        foreach ($adminRoutes as $adminRoute) {
+            if (strpos($uri, $adminRoute) === 0) { // Kiểm tra xem URI có bắt đầu bằng admin route không
+                $isAdminRoute = true;
+                break;
+            }
+        }
+        // 0 → tìm thấy ngay đầu chuỗi
+        // > 0 → tìm thấy nhưng không ở đầu
+        // false → không tìm thấy
+
+        if ($isAdminRoute) {
+            if ((int)($_SESSION['is_admin'] ?? 0) !== 1) {
+                header('Location: /');
+                exit;
+            }
+        }
+
         $action = $this->routes[$method][$uri];
         // $action = 'ChatController@chatWithFriend';
         list($controllerName, $methodCall) = explode('@', $action);

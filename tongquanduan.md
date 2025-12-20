@@ -332,7 +332,7 @@ GET  /vip/check               # Check VIP status
 
 ### 🏢 **Development Team**
 
--   **Project Lead**: Tên leader
+-   **Project Lead**: Tên leader Nguyễn Văn An
 -   **Backend Developer**: PHP/MySQL specialist
 -   **Frontend Developer**: UI/UX specialist
 -   **AI Engineer**: Machine learning specialist
