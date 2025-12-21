@@ -46,6 +46,10 @@ php -S localhost:8000
 
 👉 http://localhost:8000
 
+### Tài khoản admin được cung cấp:
+email: annguyenmxh@gmail.com
+password: annguyenmxh@gmail.com
+
 ## Hướng dẫn cài đặt và chạy WebSocket với Ratchet
  ### B1: cài đặt ( lưu ý là phải chạy composer dump-autoload trước)
   - composer require cboden/ratchet
