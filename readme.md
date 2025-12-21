@@ -48,8 +48,8 @@ php -S localhost:8000
 
 ## Hướng dẫn cài đặt và chạy WebSocket với Ratchet
  ### B1: cài đặt ( lưu ý là phải chạy composer dump-autoload trước)
-   composer require cboden/ratchet
-   composer require vlucas/phpdotenv
+  - composer require cboden/ratchet
+  - composer require vlucas/phpdotenv
  ### B2: chạy
   - Mở thêm một teminal:
     + chạy php server.php để socket hoạt động
