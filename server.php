@@ -14,14 +14,16 @@ $dotenv = Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
 // 3️⃣ Tạo server WebSocket
+$port = $_ENV['WEBSOCKET_PORT'] ?? 9090;
+
 $server = IoServer::factory(
     new HttpServer(
         new WsServer(
             new ChatSocket()
         )
     ),
-    8080
+    $port
 );
 
-echo "WebSocket server running on port 8080...\n";
+echo "WebSocket server running on port {$port}...\n";
 $server->run();

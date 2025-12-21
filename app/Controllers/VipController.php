@@ -151,21 +151,14 @@ class VipController extends Controller
         $VIP_SECRET = $this->vipSecret();
 
         // 1) VIP-UID{uid}-CID{cid}-{ts}-{sig}
-        if (preg_match('/VIP-UID(\d+)-CID([A-Za-z0-9_-]+)-(\d{10})-([a-fA-F0-9]{8})/', $code, $m)) {
-            $uid = (int)$m[1];
-            $ts  = (int)$m[3];
-            $sig = strtolower($m[4]);
-        } else {
-            // 2) fallback: VIPUID{uid}CID{cid}{ts}{sig}
-            $codeNorm = strtoupper(preg_replace('/[^A-Z0-9]/', '', $code));
-            if (!preg_match('/VIPUID(\d+)CID([A-Z0-9]+?)(\d{10})([A-F0-9]{8})$/', $codeNorm, $m)) {
-                echo json_encode(['ok' => false, 'message' => 'bad_code']);
-                return;
-            }
-            $uid = (int)$m[1];
-            $ts  = (int)$m[3];
-            $sig = strtolower($m[4]);
+       if (!preg_match('/^VIP(\d+)-(\d{10})-([a-fA-F0-9]{8})$/', $code, $m)) {
+            echo json_encode(['ok' => false, 'message' => 'bad_code']);
+            return;
         }
+
+        $uid = (int)$m[1];
+        $ts  = (int)$m[2];
+        $sig = strtolower($m[3]);
 
         // chỉ cho phép mở VIP đúng user đang đăng nhập
         if ($uid !== $userId) {

@@ -64,7 +64,8 @@
         const FRIEND_AVATAR = "/assets/avatars/<?= addslashes($friend['avatar'] ?: 'default.png') ?>";
 
 
-        const ws = new WebSocket("ws://localhost:8080");
+        const WEBSOCKET_PORT = "<?= $_ENV['WEBSOCKET_PORT'] ?? '9090' ?>";
+        const ws = new WebSocket(`ws://localhost:${WEBSOCKET_PORT}`);
 
         ws.onopen = () => {
             ws.send(JSON.stringify({

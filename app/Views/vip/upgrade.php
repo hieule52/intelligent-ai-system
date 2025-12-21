@@ -2,9 +2,9 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 $userId = (int)($_SESSION['user_id'] ?? 0);
-$username = (string)($_SESSION['username'] ?? '');
+// $username = (string)($_SESSION['username'] ?? '');
 
-if ($userId <= 0 || $username === '') {
+if ($userId <= 0) {
   header("Location: /login");
   exit;
 }
@@ -20,13 +20,13 @@ define('VIP_SECRET', 'CHANGE_ME_TO_RANDOM_LONG_SECRET');
 // ============================================
 
 // sanitize username cho gọn
-$customerId = preg_replace('/[^A-Za-z0-9_-]/', '', $username);
-if ($customerId === '') $customerId = 'USER';
+// $customerId = preg_replace('/[^A-Za-z0-9_-]/', '', $username);
+// if ($customerId === '') $customerId = 'USER';
 
 $ts  = time();
 $data = $userId . '|' . $AMOUNT . '|' . $ts;
-$VIP_SECRET = $_ENV['VIP_SECRET'] ?? '';
 
+$VIP_SECRET = $_ENV['VIP_SECRET'] ?? '';
 if ($VIP_SECRET === '') {
     die('VIP_SECRET not set');
 }
@@ -37,8 +37,8 @@ $sig = substr(
     8
 );
 
-// format mới có dấu
-$code = "VIP-UID{$userId}-CID{$customerId}-{$ts}-{$sig}";
+// 🔥 NỘI DUNG CHUYỂN KHOẢN NGẮN
+$code = "VIP{$userId}-{$ts}-{$sig}";
 
 $qr = "https://img.vietqr.io/image/{$BANK_ID}-{$ACCOUNT_NO}-compact2.png"
     . "?amount={$AMOUNT}"
@@ -65,7 +65,7 @@ $qr = "https://img.vietqr.io/image/{$BANK_ID}-{$ACCOUNT_NO}-compact2.png"
     <h2 style="margin:0 0 10px">🌟 Nâng cấp VIP</h2>
 
     <p>Số tiền: <b><?= number_format($AMOUNT) ?>đ</b></p>
-    <p>ID khách hàng: <b><?= htmlspecialchars($customerId) ?></b></p>
+    <!-- <p>ID khách hàng: <b><?= htmlspecialchars($customerId) ?></b></p> -->
 
     <p>
       Nội dung chuyển khoản (bắt buộc đúng):<br>
