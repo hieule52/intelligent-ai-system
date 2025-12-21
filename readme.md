@@ -50,7 +50,6 @@ php -S localhost:8000
  ### B1: cài đặt ( lưu ý là phải chạy composer dump-autoload trước)
    composer require cboden/ratchet
    composer require vlucas/phpdotenv
- ### B2: chạy (Lưu ý nếu trùng port thì có thể đổi port ở server.php và app/Views/chat/chat.php)
-  - Mở 2 teminal:
-    + 1 cái chạy php server.php
-    + 1 cái chạy php -S localhost:8000 -t public hoặc php -S localhost:8000 ( cách này thì phải cd vào public)
+ ### B2: chạy
+  - Mở thêm một teminal:
+    + chạy php server.php để socket hoạt động
