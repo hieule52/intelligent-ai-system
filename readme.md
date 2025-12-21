@@ -52,4 +52,4 @@ php -S localhost:8000
   - composer require vlucas/phpdotenv
  ### B2: chạy
   - Mở thêm một teminal:
-    + chạy php server.php để socket hoạt động
+    + chạy lệnh php server.php để socket hoạt động
